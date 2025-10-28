@@ -1,6 +1,21 @@
 import string
 import random
 
+#new code : function to check password strength
+
+def password_strength(pwd):
+	length = len(pwd)
+	has_digit = any(c.isdigit() for c in pwd)
+	has_upper = any(c.isupper() for c in pwd)
+	has_lower = any(c.islower() for c in pwd)
+	has_special = any(c in string.punctuation for c in pwd)
+	if length >=12 and has_digit and has_upper and has_lower and has_special:
+		return "Strong"
+	elif length >= 8 and(has_digit or has_special):
+		return "Medium"
+	else:
+		return "Weak"
+
 # Getting password length
 length = int(input("Enter password length: "))
 
@@ -46,3 +61,16 @@ for i in range(length):
 
 # printing password as a string
 print("The random password is " + "".join(password))
+
+pwd = "".join(password)
+print("The random password is "+ pwd)
+print("Password strength:",
+password_strength(pwd))
+
+#save to file
+
+with open ("generated_password.txt","w")
+as file:
+	file.write(pwd)
+print("Password saved to 
+generated_password.txt")
